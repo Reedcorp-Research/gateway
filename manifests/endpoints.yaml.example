@@ -1,0 +1,20 @@
+# Upstream routes. Key files are paths only. Do not put key bytes in this file.
+# auth is only forwarded or issued-loopback. Missing or wrong bearer at :8110 is
+# 502.
+#
+# Copy to endpoints.yaml and edit for your fleet. endpoints.yaml is gitignored.
+
+gateway: http://127.0.0.1:8110/v1
+
+models:
+  model-a:
+    upstream: http://127.0.0.1:8081/v1
+    protocol: openai-chat
+    auth: forwarded
+    key_file: null
+  model-b:
+    upstream: http://127.0.0.1:8082/v1
+    protocol: openai-chat
+    auth: issued-loopback
+    key_file: /home/operator/.config/gateway/keys/model-b
+    upstream_key_file: null

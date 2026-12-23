@@ -1,0 +1,6 @@
+apiVersion: fleet.virtus/v1
+kind: HardDeny
+spec:
+  names: []
+  prefixes: []
+  skill_names: []

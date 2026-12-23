@@ -1,0 +1,31 @@
+# Fleet Gateway — gateway service only.
+# The management UI is a separate service and is not part of this file.
+#
+# Manifests default to ./manifests in the repo root. Point
+# FLEET_GATEWAY_MANIFESTS (or a compose override) at your real operator
+# manifests; manifests/endpoints.yaml and models/*.yaml are gitignored.
+
+name: virtus-fleet-gateway
+
+services:
+  gateway:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    network_mode: host
+    user: "1000:1000"
+    working_dir: /app
+    environment:
+      PYTHONPATH: src
+      HOME: /home/operator
+      TZ: America/Chicago
+      FLEET_GATEWAY_MANIFESTS: /app/manifests
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ../manifests:/app/manifests
+      # Mount your key directory and state directory here, or supply a compose
+      # override. Example (adjust the host paths):
+      # - /home/operator/.config/gateway/keys:/home/operator/.config/gateway/keys
+      # - /home/operator/.local/state/virtus/fleet-gateway:/home/operator/.local/state/virtus/fleet-gateway
+    restart: unless-stopped
+    stop_grace_period: 210s

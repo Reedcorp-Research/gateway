@@ -1,0 +1,98 @@
+# Wire names observed in VS Code / Copilot package contributions on 2026-11-20.
+# Source of the name: toolReferenceName, else contribution id.
+# Agent frontmatter toolsets (read, search, edit, execute) are not wire names.
+
+wire_name_rule: toolReferenceName ?? id
+
+copilot_reference_names:
+  read:
+    - readFile
+    - listDirectory
+    - problems
+    - changes
+    - viewImage
+  search:
+    - fileSearch
+    - textSearch
+    - codebase
+    - symbols
+    - searchSubagent
+  edit:
+    - replaceString
+    - multiReplaceString
+    - applyPatch
+    - createFile
+    - createDirectory
+    - insertEdit
+    - editFiles
+  execute_unconfirmed:
+    note: >
+      Not declared in the Copilot languageModelTools list. Present in the
+      Copilot telemetry name set. v1_denied_everywhere overrides this note.
+      A live capture does not allow these names through soak.
+    names:
+      - runInTerminal
+      - run_in_terminal
+  spawn_and_switch:
+    - delegate
+    - exploreSubagent
+    - searchSubagent
+    - executionSubagent
+    - switchAgent
+  other:
+    - skill
+    - vscodeAPI
+    - fetch
+    - memory
+    - resolveMemoryFileUri
+    - sessionStoreSql
+    - githubRepo
+    - githubTextSearch
+    - newWorkspace
+    - createJupyterNotebook
+    - editNotebook
+    - runNotebookCell
+    - getNotebookSummary
+    - readNotebookCellOutput
+    - findTestFiles
+
+# Global name deny. Terminal is not in this list. Model allow lists grant run_in_terminal
+# to Qwen3.8, Super-VL, and Qwen3.6 only.
+# customcopilot_delegateTask is the contribution id. The wire reference name is delegate.
+# Parent allowlists keep both. Do not copy delegate, agents, agentMessage, waitAgents,
+# stopAgent, or resumeAgent into hard-deny.yaml. Non-parents omit them from their allowlists.
+# This file is not loaded by the gateway.
+v1_denied_everywhere:
+  - executionSubagent
+  - exploreSubagent
+  - searchSubagent
+  - switchAgent
+  - runNotebookCell
+
+keklick_reference_names:
+  - delegate
+  - agents
+  - agentMessage
+  - waitAgents
+  - stopAgent
+  - resumeAgent
+  - searchSkills
+  - installSkill
+  - readSkill
+  - improveSkill
+  - createSkill
+  - schedule
+
+denied_prefixes: []
+
+aliases_not_on_this_wire:
+  note: Copilot telemetry also lists these. Do not allow them unless a capture shows them.
+  names:
+    - read_file
+    - grep_search
+    - file_search
+    - run_in_terminal
+    - replace_string_in_file
+    - workspace.read
+    - spawn-agent
+    - runSubagent

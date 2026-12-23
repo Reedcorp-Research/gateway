@@ -1,0 +1,28 @@
+# Example model manifest: issued-loopback auth. The gateway checks the
+# incoming Bearer against the key file at key_file (mode 0600, one line) and
+# strips it before proxying. Missing or wrong bearer is a 502, never a pass.
+
+apiVersion: fleet.virtus/v1
+kind: Model
+metadata:
+  id: model-b
+  owned_by: example
+  aliases: []
+  notes: Example issued-loopback manifest.
+  shared_key_group: null
+spec:
+  upstream: http://127.0.0.1:8082/v1
+  auth:
+    mode: issued-loopback
+    key_file: /home/operator/.config/gateway/keys/model-b
+    upstream_key_file: null
+  enabled: true
+  max_in_flight: null
+  skill_denial_mode: soft
+  tool_allowlist: []
+  skill_allowlist: []
+  denied_prefixes: []
+  read_timeout_seconds: null
+  thinking: null
+  catalog_collector: true
+  memory: null

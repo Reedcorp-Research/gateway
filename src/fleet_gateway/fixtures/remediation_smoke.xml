@@ -1,0 +1,5 @@
+<skills>
+<skill><name>kept-skill</name><description>keep</description></skill>
+<skill><name>dropped-skill</name><description>drop</description></skill>
+</skills>
+<toolUseInstructions>use read_file</toolUseInstructions>

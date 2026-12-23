@@ -1,0 +1,30 @@
+# Example model manifest: forwarded auth (the gateway forwards the caller's
+# Authorization header unchanged). Copy to model-a.yaml — or any id you use —
+# to activate. manifests/models/*.yaml is gitignored; only .example files ship.
+
+apiVersion: fleet.virtus/v1
+kind: Model
+metadata:
+  id: model-a
+  owned_by: example
+  aliases: []
+  notes: Example forwarded-auth manifest.
+  shared_key_group: null
+spec:
+  upstream: http://127.0.0.1:8081/v1
+  auth:
+    mode: forwarded
+    key_file: null
+    upstream_key_file: null
+  enabled: true
+  max_in_flight: null
+  skill_denial_mode: soft
+  tool_allowlist:
+    - copilot_readFile
+    - copilot_findFiles
+  skill_allowlist: []
+  denied_prefixes: []
+  read_timeout_seconds: null
+  thinking: null
+  catalog_collector: true
+  memory: null

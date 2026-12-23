@@ -1,0 +1,11 @@
+# Per-model policy overrides merged over derived manifests by
+# scripts/derive-manifests.py. Copy to policy-overrides.yaml to activate.
+# Keys are model ids. Only listed fields are overridden.
+
+# model-a:
+#   tool_allowlist:
+#     - read_file
+#     - grep_search
+#   skill_allowlist: []
+#   denied_prefixes:
+#     - run_in_terminal

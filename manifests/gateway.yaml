@@ -1,0 +1,59 @@
+apiVersion: fleet.virtus/v1
+kind: Gateway
+spec:
+  known_tool_registry:
+  - readFile
+  - listDirectory
+  - problems
+  - changes
+  - viewImage
+  - fileSearch
+  - textSearch
+  - codebase
+  - symbols
+  - searchSubagent
+  - replaceString
+  - multiReplaceString
+  - applyPatch
+  - createFile
+  - createDirectory
+  - insertEdit
+  - editFiles
+  - runInTerminal
+  - run_in_terminal
+  - delegate
+  - exploreSubagent
+  - searchSubagent
+  - executionSubagent
+  - switchAgent
+  - skill
+  - vscodeAPI
+  - fetch
+  - memory
+  - resolveMemoryFileUri
+  - sessionStoreSql
+  - githubRepo
+  - githubTextSearch
+  - newWorkspace
+  - createJupyterNotebook
+  - editNotebook
+  - runNotebookCell
+  - getNotebookSummary
+  - readNotebookCellOutput
+  - findTestFiles
+  preamble_locator_pattern: BLOCKING REQUIREMENT:.*?(?=<skills>)
+  catalog_stale_after_seconds: 900
+  catalog_retention_days: 90
+  cost_comparisons:
+  - developer: xai
+    developer_label: xAI
+    model: grok-4.7
+    model_label: Grok 4.7
+    shape: token-trio
+    rates:
+      input_per_mtok: 2.0
+      cached_input_per_mtok: 0.5
+      output_per_mtok: 6.0
+      long_context_threshold: 200000.0
+      input_multiplier: 2.0
+      output_multiplier: 2.0
